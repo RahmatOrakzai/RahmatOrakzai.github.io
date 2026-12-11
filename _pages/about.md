@@ -20,7 +20,9 @@ redirect_from:
         <a class="btn" href="{{ '/cv/' | relative_url }}">View CV</a>
       </div>
     </div>
-    <img class="research-home__portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr Rahmat Ullah" width="2072" height="2173" fetchpriority="high">
+    <div class="research-home__portrait">
+      <img src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr Rahmat Ullah" width="2072" height="2173" fetchpriority="high">
+    </div>
   </header>
 
   <nav class="research-home__nav" aria-label="On this page">

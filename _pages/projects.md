@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Research Projects"
+description: "Research projects by Dr Rahmat Ullah: microwave imaging for Alzheimer’s monitoring, movement scoring for physiotherapy, elderly-care monitoring and data-centre modelling."
 permalink: /projects/
 author_profile: true
 ---

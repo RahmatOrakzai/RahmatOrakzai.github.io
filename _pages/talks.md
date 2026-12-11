@@ -2,6 +2,7 @@
 
 layout: archive
 title: "Talks and Presentations"
+description: "Conference presentations and invited talks by Dr Rahmat Ullah on AI for healthcare, microwave sensing and software engineering."
 permalink: /talks/
 author_profile: true
 ---

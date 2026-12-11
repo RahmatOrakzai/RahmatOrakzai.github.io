@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Technical Writing"
+description: "Technical articles by Dr Rahmat Ullah on AI, machine learning, software engineering and data science."
 permalink: /year-archive/
 author_profile: true
 ---

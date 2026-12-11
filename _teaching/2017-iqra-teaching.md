@@ -4,7 +4,8 @@ collection: teaching
 type: "Undergraduate Teaching"
 permalink: /teaching/iqra
 venue: "Iqra National University, Peshawar"
-date: 2016-01-01
+date: 2017-04-01
+period: "2017–2018"
 location: "Peshawar, Pakistan"
 ---
 

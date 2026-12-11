@@ -2,6 +2,7 @@
 
 layout: archive
 title: "Teaching"
+description: "Teaching by Dr Rahmat Ullah at the University of Essex, the University of Edinburgh and Iqra National University."
 permalink: /teaching/
 author_profile: true
 ---
@@ -20,7 +21,7 @@ My teaching experience spans undergraduate and postgraduate education across sof
 
 **{{ post.type }}**
 {{ post.venue }}
-{{ post.date | date: "%Y" }} — {{ post.location }}
+{% if post.period %}{{ post.period }}{% else %}{{ post.date | date: "%Y" }}{% endif %} — {{ post.location }}
 
 {{ post.content }}
 

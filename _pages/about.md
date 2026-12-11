@@ -21,7 +21,7 @@ redirect_from:
       </div>
     </div>
     <div class="research-home__portrait">
-      <img src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr Rahmat Ullah" width="2072" height="2173" fetchpriority="high">
+      <img src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr Rahmat Ullah" width="800" height="839" fetchpriority="high">
     </div>
   </header>
 
@@ -57,7 +57,7 @@ redirect_from:
   <section id="research-publications">
     <h2>Publications</h2>
     {% assign yearly_publications = site.publications | group_by_exp: "publication", "publication.date | date: '%Y'" | sort: "name" | reverse %}
-    {% assign latest_years = yearly_publications | slice: 0, 6 | reverse %}
+    {% assign latest_years = yearly_publications | reverse %}
     {% assign peak = 1 %}
     {% for year in latest_years %}
       {% assign count = year.items | size %}
@@ -67,7 +67,7 @@ redirect_from:
       <div class="research-home__publication-grid">
         <div>
           <h3>Research outputs by year</h3>
-          <div class="research-home__chart" aria-label="Recent publication years">
+          <div class="research-home__chart" aria-label="Publications by year">
             {% for year in latest_years %}
               {% assign count = year.items | size %}
               {% assign height = count | times: 100 | divided_by: peak %}

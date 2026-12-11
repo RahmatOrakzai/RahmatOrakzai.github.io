@@ -4,7 +4,8 @@ collection: teaching
 type: "Undergraduate Teaching"
 permalink: /teaching/essex
 venue: "University of Essex, School of Computer Science and Electronic Engineering"
-date: 2023-01-01
+date: 2023-06-01
+period: "2023–present"
 location: "Colchester, United Kingdom"
 ---
 

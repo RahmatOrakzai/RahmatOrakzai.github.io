@@ -4,7 +4,8 @@ collection: teaching
 type: "Teaching Assistant"
 permalink: /teaching/edinburgh
 venue: "University of Edinburgh"
-date: 2019-01-01
+date: 2018-10-01
+period: "2018–2022"
 location: "Edinburgh, United Kingdom"
 ---
 

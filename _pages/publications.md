@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Publications"
+description: "Journal articles, conference papers, datasets and theses by Dr Rahmat Ullah on microwave imaging, healthcare AI and biomedical signal processing."
 permalink: /publications/
 author_profile: true
 ---

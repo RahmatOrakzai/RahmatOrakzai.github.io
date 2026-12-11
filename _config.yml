@@ -12,7 +12,29 @@ repository               : "RahmatOrakzai/RahmatOrakzai.github.io"
 
 include:
   - _pages
-  
+exclude:
+  - .agents
+  - .devcontainer
+  - .editorconfig
+  - .github
+  - CONTRIBUTING.md
+  - docker-compose.yaml
+  - Dockerfile
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - markdown_generator
+  - node_modules
+  - package.json
+  - package-lock.json
+  - README.md
+  - scripts
+  - talkmap.ipynb
+  - talkmap.py
+  - talkmap_out.ipynb
+  - vendor
+  - _config_docker.yml
+
 # Author Sidebar
 author:
   avatar           : "profile.jpg"
@@ -63,6 +85,9 @@ atom_feed:
 # SEO
 google_site_verification :
 bing_site_verification   :
+og_image                 : "profile-share.jpg" # Preview image for shared links, in /images/
+twitter:
+  username               : "rahmatorakxai"
 
 # Analytics
 analytics:

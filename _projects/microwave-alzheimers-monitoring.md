@@ -7,7 +7,7 @@ excerpt: "A computational imaging and machine learning framework for monitoring 
 ---
 
 <div style="text-align:center">
-<img src="/images/PathalogicalModel.jpg" alt="Microwave antenna configuration around head model" width="520"/>
+<img src="/images/PathologicalModel.jpg" alt="Microwave antenna configuration around head model" width="520"/>
 </div>
 
 *Microwave antenna configuration and anatomical head model used for electromagnetic simulation and neurodegenerative disease monitoring.*

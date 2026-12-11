@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Academic Service"
+description: "Editorial roles, peer review and conference organisation by Dr Rahmat Ullah."
 permalink: /service/
 author_profile: true
 ---

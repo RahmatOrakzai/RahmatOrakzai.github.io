@@ -14,4 +14,7 @@
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
 
+{% if page.url == "/" %}
+<link rel="stylesheet" href="{{ '/assets/css/research-home.css' | relative_url }}">
+{% endif %}
 <!-- end custom head snippets -->

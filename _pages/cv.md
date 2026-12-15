@@ -37,6 +37,7 @@ Module leader and supervisor across software engineering, large-scale systems, a
 ## Teaching and academic leadership
 
 - Module leadership in Large-Scale Software Systems and Extreme Programming
+- Taught CE225 — Neuroimaging and Brain Stimulation Technologies at the University of Essex
 - Curriculum and assessment design using project-based and agile learning
 - Undergraduate and MSc dissertation supervision in AI, software systems, and digital health
 - Degree Apprenticeships Coordinator, CSEE, University of Essex

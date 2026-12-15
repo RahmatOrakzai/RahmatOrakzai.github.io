@@ -6,7 +6,7 @@ permalink: /teaching/
 author_profile: true
 ---
 
-I teach software engineering, embedded systems and computer science at undergraduate and postgraduate level.
+My undergraduate and postgraduate teaching spans software engineering, embedded systems and neural engineering.
 
 <div class="teaching-list">
   {% assign appointments = site.teaching | sort: "date" | reverse %}

@@ -97,15 +97,6 @@
 }
 .section-heading a span, .contact a span { font-size: 21px; font-weight: 400; }
 .research-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.area-art {
-  display: block;
-  aspect-ratio: 2.28;
-  background: var(--academic-tint) url("../../images/research-themes.webp") center top / 100% auto no-repeat;
-  border-radius: 9px;
-}
-.area-art.imaging { background-position-y: 3%; }
-.area-art.motion { background-position-y: 48%; }
-.area-art.living { background-position-y: 94%; }
 #main .area h3 { margin-block: 18px 9px; }
 #main .area p { color: var(--academic-copy); font-size: 16px; line-height: 1.6; }
 #main .research-home .area:hover { text-decoration: none; }
@@ -117,40 +108,6 @@
   gap: clamp(32px, 6vw, 88px);
 }
 #main .publication-browser h3 { font: 600 17px/1.45 var(--academic-sans); letter-spacing: normal; }
-.year-chart {
-  display: flex;
-  gap: 3px;
-  overflow-x: auto;
-  margin-top: 20px;
-  padding: 3px 3px 10px;
-}
-.year-chart .year {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  flex: 1 0 44px;
-  place-items: end center;
-  height: 190px;
-  padding: 30px 0 0;
-  border: 0;
-  background: transparent;
-  font: 14px/1.4 var(--academic-sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--academic-muted);
-}
-.year:enabled, .research-home summary { cursor: pointer; }
-.year:focus-visible { outline: 2px solid var(--academic-accent); }
-.year .bar {
-  position: relative;
-  width: 57%;
-  height: var(--bar-height);
-  min-height: 3px;
-  background: color-mix(in srgb, var(--academic-accent) 40%, var(--global-bg-color));
-  border-radius: 4px 4px 0 0;
-}
-.year strong { position: absolute; inset: auto 0 calc(100% + 4px); font-weight: 500; }
-.year-label { padding: 6px 0; width: 100%; border-top: 1px solid var(--academic-rule); }
-.year:is(:hover, [aria-pressed="true"]) .bar { background: var(--academic-accent); }
-.year[aria-pressed="true"] .year-label { color: var(--academic-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .papers li { list-style: none; margin: 0; padding-block: 14px; line-height: 1.45; }
 .papers li + li { border-top: 1px solid var(--academic-rule); }
 #main .research-home .papers li a { color: var(--academic-ink); font-weight: 500; }

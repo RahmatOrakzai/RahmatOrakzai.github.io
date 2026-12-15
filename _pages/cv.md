@@ -8,9 +8,11 @@ redirect_from:
   - /resume
 ---
 
-[Download full CV (PDF)](/files/Rahmat_Ullah_CV.pdf){: .btn .btn--primary }
-[Google Scholar](https://scholar.google.com/citations?user=r3q7Re0AAAAJ&hl=en){: .btn }
-[University of Essex profile](https://www.essex.ac.uk/people/ULLAH03304/Rahmat-Ullah){: .btn }
+<div class="cv-actions">
+  <a class="cv-primary" href="{{ '/files/Rahmat_Ullah_CV.pdf' | relative_url }}">Download full CV (PDF)</a>
+  <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+  <a href="https://www.essex.ac.uk/people/ULLAH03304/Rahmat-Ullah">University of Essex profile</a>
+</div>
 
 ## Current appointment
 
@@ -46,7 +48,6 @@ Module leader and supervisor across software engineering, large-scale systems, a
 - Academic Editor (Associate Editor), [*Biomedical Informatics and Smart Healthcare*](https://www.icck.org/bish), ICCK
 - Academic Editor, [*PeerJ Computer Science*](https://peerj.com/search/?type=editor&journal=cs)
 - Guest Editor, *Medinformatics* special issue, “Computational Intelligence and Digital Biomarkers for Early Detection of Cognitive Decline and Dementia”
-
 - Guest Editor, MDPI *Systems* special issue, “Decision Making in Software Project Management”
 - Track Chair, Computational Intelligence and AI Techniques, ICCTA 2026
 - Track Chair, Track 2: Computer Applications, and Technical Programme Committee Member, [ICCTA 2027](https://www.iccta.net/)

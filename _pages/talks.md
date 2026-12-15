@@ -1,5 +1,4 @@
 ---
-
 layout: archive
 title: "Talks and Presentations"
 description: "Conference presentations and invited talks by Dr Rahmat Ullah on AI for healthcare, microwave sensing and software engineering."
@@ -7,40 +6,25 @@ permalink: /talks/
 author_profile: true
 ---
 
-{% include base_path %}
+My conference presentations and invited talks cover AI for healthcare, microwave sensing and software engineering.
 
-My conference presentations and invited talks cover topics including artificial intelligence for healthcare, microwave sensing for biomedical applications, and software engineering.
-
----
-
-## 🎤 Conference Presentations
-
-{% assign conf = site.talks | where: "type", "conference" | sort: "date" | reverse %}
-
-{% for post in conf %}
-**{{ post.title }}**
-{{ post.venue }} — {{ post.location }}
-*{{ post.date | date: "%B %-d, %Y" }}*
-
-{{ post.excerpt | default: post.content | markdownify }}
-
----
-
-{% endfor %}
-
----
-
-## 🎓 Invited Talks and Guest Lectures
-
-{% assign invited = site.talks | where: "type", "invited" | sort: "date" | reverse %}
-
-{% for post in invited %}
-**{{ post.title }}**
-{{ post.venue }} — {{ post.location }}
-*{{ post.date | date: "%B %-d, %Y" }}*
-
-{{ post.excerpt | default: post.content | markdownify }}
-
----
-
+{% assign categories = "invited,conference" | split: "," %}
+{% for category in categories %}
+  {% assign talks = site.talks | where: "type", category | sort: "date" | reverse %}
+  {% if talks.size > 0 %}
+<section class="talks-list">
+  <h2>{% if category == 'invited' %}Invited talks and guest lectures{% else %}Conference presentations{% endif %}</h2>
+  {% for talk in talks %}
+    <article class="talk-row">
+      <time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: "%-d %b %Y" }}</time>
+      <div>
+        <h3>{{ talk.title | escape_once }}</h3>
+        <p class="venue">{{ talk.venue | escape_once }} · {{ talk.location | escape_once }}</p>
+        {{ talk.content | markdownify }}
+        {% if talk.doi %}<a href="https://doi.org/{{ talk.doi }}">Conference paper ↗</a>{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</section>
+  {% endif %}
 {% endfor %}

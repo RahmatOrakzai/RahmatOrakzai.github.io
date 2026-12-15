@@ -9,6 +9,7 @@ author_profile: true
 My funding activity supports international collaboration and the development of artificial intelligence, biomedical sensing, and digital-health research.
 
 ## Awarded funding
+{: .awarded }
 
 ### Enhancing Motor Intention Decoding: A Cross-Cultural Approach
 
@@ -17,6 +18,7 @@ My funding activity supports international collaboration and the development of 
 This funded international collaboration supported joint research activity, including a research visit to Lanzhou Jiaotong University, China, in June 2025.
 
 ## Applications under review
+{: .pending }
 
 ### Model-Aware Beamforming under Heterogeneous Propagation for Microwave Brain Imaging
 

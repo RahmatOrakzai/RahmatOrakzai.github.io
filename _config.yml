@@ -143,6 +143,20 @@ defaults:
       layout: single
       author_profile: true
 
+  - scope:
+      path: ""
+      type: teaching
+    values:
+      layout: single
+      author_profile: true
+
+  - scope:
+      path: ""
+      type: talks
+    values:
+      layout: talk
+      author_profile: true
+
 # Markdown
 markdown: kramdown
 highlighter: rouge

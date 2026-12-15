@@ -8,11 +8,19 @@ author_profile: true
 
 {% include base_path %}
 
-I am actively involved in the academic community through editorial leadership, peer review, and conference organisation. Below is an overview of my current and recent service roles.
+My academic service includes editorial work, peer review and conference organisation.
+
+<nav class="section-index" aria-label="Service sections">
+  <a href="#editorial-roles">Editorial roles</a>
+  <a href="#guest-editorial-roles">Guest editing</a>
+  <a href="#conference-committee-roles">Committees</a>
+  <a href="#peer-review-activity">Peer review</a>
+</nav>
 
 ---
 
 ## Editorial Roles
+{: #editorial-roles }
 
 ### *Biomedical Informatics and Smart Healthcare* — Academic Editor (Associate Editor)
 
@@ -29,6 +37,7 @@ I have joined *PeerJ Computer Science* as an Academic Editor.
 ---
 
 ## Guest Editorial Roles
+{: #guest-editorial-roles }
 
 ### *Medinformatics* - Special Issue Guest Editor
 **Special Issue: "Computational Intelligence and Digital Biomarkers for Early Detection of Cognitive Decline and Dementia"**
@@ -50,6 +59,7 @@ I have joined *PeerJ Computer Science* as an Academic Editor.
 ---
 
 ## Conference Committee Roles
+{: #conference-committee-roles }
 
 ### ICCTA 2027 — Track Chair and Technical Programme Committee Member
 **13th International Conference on Computer Technology Applications**
@@ -89,6 +99,7 @@ I have joined *PeerJ Computer Science* as an Academic Editor.
 ---
 
 ## Peer Review Activity
+{: #peer-review-activity }
 
 I serve as a peer reviewer for leading international journals spanning AI, biomedical engineering, and digital health. Selected journals include:
 

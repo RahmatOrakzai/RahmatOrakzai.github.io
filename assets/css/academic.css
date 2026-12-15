@@ -111,11 +111,6 @@ body {
 #main .archive__item p { margin-block: 6px; font-size: .92em; }
 #main .archive__item .page__date { font-size: .8em; color: var(--academic-muted); }
 #main .author__urls-wrapper .btn { color: var(--academic-accent); border-color: var(--academic-rule); }
-#main .publication-dashboard { box-shadow: none; }
-#main .publication-dashboard__summary { background: #135b62; }
-#main .publication-metric strong { color: var(--academic-accent); }
-#main .publication-metric span, #main .publication-year-row__year { color: var(--academic-muted); }
-#main .publication-year-row__bar { background: var(--academic-accent); }
 #main .archive__item-title a:hover { color: var(--academic-accent); text-decoration: underline; }
 #main .page__title { font-size: clamp(32px, 4vw, 46px); line-height: 1.15; }
 #main .page__content, #main .archive { line-height: 1.65; }
@@ -136,3 +131,47 @@ body {
   .masthead .hidden-links { right: -38px; }
   .masthead .site-signal { transform: scale(.84); }
 }
+
+.area-art {
+  display: block;
+  aspect-ratio: 2.28;
+  background: var(--academic-tint) url("../../images/research-themes.webp") center top / 100% auto no-repeat;
+  border-radius: 9px;
+}
+.area-art.imaging { background-position-y: 3%; }
+.area-art.motion { background-position-y: 48%; }
+.area-art.living { background-position-y: 94%; }
+.year-chart {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  margin-top: 20px;
+  padding: 3px 3px 10px;
+}
+.year-chart .year {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  flex: 1 0 44px;
+  place-items: end center;
+  height: 190px;
+  padding: 30px 0 0;
+  border: 0;
+  background: transparent;
+  font: 14px/1.4 var(--academic-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--academic-muted);
+}
+.year:enabled, .research-home summary { cursor: pointer; }
+.year:focus-visible { outline: 2px solid var(--academic-accent); }
+.year .bar {
+  position: relative;
+  width: 57%;
+  height: var(--bar-height);
+  min-height: 3px;
+  background: color-mix(in srgb, var(--academic-accent) 40%, var(--global-bg-color));
+  border-radius: 4px 4px 0 0;
+}
+.year strong { position: absolute; inset: auto 0 calc(100% + 4px); font-weight: 500; }
+.year-label { padding: 6px 0; width: 100%; border-top: 1px solid var(--academic-rule); }
+.year:is(:hover, [aria-pressed="true"]) .bar { background: var(--academic-accent); }
+.year[aria-pressed="true"] .year-label { color: var(--academic-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }

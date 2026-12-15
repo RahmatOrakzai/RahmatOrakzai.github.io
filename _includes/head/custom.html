@@ -15,7 +15,9 @@
 <meta name="theme-color" content="#ffffff"/>
 
 <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% if page.url == "/" %}
+{% if page.url != "/" %}
+<link rel="stylesheet" href="{{ '/assets/css/interior.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% else %}
 <link rel="stylesheet" href="{{ '/assets/css/research-home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% endif %}
 <!-- end custom head snippets -->

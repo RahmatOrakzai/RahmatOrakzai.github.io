@@ -6,133 +6,97 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% include base_path %}
+My research focuses on biomedical sensing, AI for healthcare, computational imaging and human activity analysis. [Google Scholar ↗]({{ site.author.googlescholar }})
 
-My research focuses on **non-invasive biomedical sensing, artificial intelligence for healthcare, and intelligent monitoring systems**, with applications in neurodegenerative disease assessment, computational imaging, and human activity analysis.
-
-You can also view my publications on
-[Google Scholar](https://scholar.google.com/citations?user=r3q7Re0AAAAJ&hl=en).
-
-{% assign publication_total = site.publications | size %}
-{% assign journal_count = 0 %}
-{% assign conference_count = 0 %}
-{% assign dataset_count = 0 %}
-{% assign thesis_count = 0 %}
-
-{% for publication in site.publications %}
-  {% if publication.type == "conference" %}
-    {% assign conference_count = conference_count | plus: 1 %}
-  {% elsif publication.type == "thesis" %}
-    {% assign thesis_count = thesis_count | plus: 1 %}
-  {% elsif publication.type == "dataset" or publication.venue == "Data in Brief" or publication.venue == "Data in brief" %}
-    {% assign dataset_count = dataset_count | plus: 1 %}
-  {% else %}
-    {% assign journal_count = journal_count | plus: 1 %}
-  {% endif %}
-{% endfor %}
-
-{% assign publications_by_date = site.publications | sort: "date" %}
-{% assign latest_publication = publications_by_date | last %}
-{% assign first_publication = publications_by_date | first %}
-{% assign publications_by_year = site.publications | group_by_exp: "publication", "publication.date | date: '%Y'" | sort: "name" | reverse %}
-{% assign max_year_count = 1 %}
-{% for year in publications_by_year %}
-  {% assign year_count = year.items | size %}
-  {% if year_count > max_year_count %}
-    {% assign max_year_count = year_count %}
-  {% endif %}
-{% endfor %}
-
-<section class="publication-dashboard" aria-label="Publication overview">
-  <div class="publication-dashboard__summary">
-    <div class="publication-dashboard__total">
-      <span class="publication-dashboard__eyebrow">Research output</span>
-      <strong>{{ publication_total }}</strong>
-      <span>publications since {{ first_publication.date | date: "%Y" }}</span>
-    </div>
-    <div class="publication-dashboard__latest">
-      <span>Latest publication year</span>
-      <strong>{{ latest_publication.date | date: "%Y" }}</strong>
-    </div>
-  </div>
-
-  <div class="publication-dashboard__metrics">
-    <div class="publication-metric">
-      <strong>{{ journal_count }}</strong>
-      <span>Journal articles</span>
-    </div>
-    <div class="publication-metric">
-      <strong>{{ conference_count }}</strong>
-      <span>Conference papers</span>
-    </div>
-    <div class="publication-metric">
-      <strong>{{ dataset_count }}</strong>
-      <span>Data articles</span>
-    </div>
-    <div class="publication-metric">
-      <strong>{{ thesis_count }}</strong>
-      <span>Theses</span>
-    </div>
-  </div>
-
-  <div class="publication-dashboard__timeline">
-    <h2>Publications by year</h2>
-    <div class="publication-year-chart">
-      {% for year in publications_by_year %}
-        {% assign year_count = year.items | size %}
-        {% assign bar_width = year_count | times: 100 | divided_by: max_year_count %}
-        <div class="publication-year-row">
-          <span class="publication-year-row__year">{{ year.name }}</span>
-          <div class="publication-year-row__track" aria-hidden="true">
-            <span class="publication-year-row__bar" style="width: {{ bar_width }}%"></span>
+{% assign years = site.publications | group_by_exp: "paper", "paper.date | date: '%Y'" | sort: "name" %}
+{% assign peak = 1 %}
+{% assign journals = 0 %}
+{% assign conferences = 0 %}
+{% assign datasets = 0 %}
+{% assign theses = 0 %}
+{% capture bibliography %}
+  {% for year in years reversed %}
+    {% assign count = year.items | size %}
+    {% if count > peak %}{% assign peak = count %}{% endif %}
+    {% assign papers = year.items | sort: "date" | reverse %}
+    <section class="paper-group" data-year="{{ year.name }}">
+      <h2 id="papers-{{ year.name }}">{{ year.name }}</h2>
+      {% for paper in papers %}
+        {% assign venue = paper.venue | downcase %}
+        {% if paper.type == 'conference' %}
+          {% assign kind = 'conference' %}
+          {% assign conferences = conferences | plus: 1 %}
+        {% elsif paper.type == 'thesis' %}
+          {% assign kind = 'thesis' %}
+          {% assign theses = theses | plus: 1 %}
+        {% elsif paper.type == 'dataset' or venue == 'data in brief' %}
+          {% assign kind = 'dataset' %}
+          {% assign datasets = datasets | plus: 1 %}
+        {% else %}
+          {% assign kind = 'journal' %}
+          {% assign journals = journals | plus: 1 %}
+        {% endif %}
+        <article class="paper" data-kind="{{ kind }}"{% if paper.highlight %} data-selected{% endif %}>
+          <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape_once }}</a></h3>
+          <p class="venue">{{ paper.venue | escape_once }}</p>
+          <div class="paper-links">
+            {% if paper.paperurl %}
+              <a href="{{ paper.paperurl | escape }}">{% if kind == 'thesis' %}View thesis{% elsif paper.paperurl contains 'doi.org' %}DOI{% else %}View paper{% endif %} <span aria-hidden="true">↗</span></a>
+            {% endif %}
+            {% if paper.slidesurl %}<a href="{{ paper.slidesurl | escape }}">Slides</a>{% endif %}
+            {% if paper.bibtexurl %}<a href="{{ paper.bibtexurl | escape }}">BibTeX</a>{% endif %}
+            {% if paper.citation %}
+              <details>
+                <summary>Citation</summary>
+                <p>{{ paper.citation | escape_once }}</p>
+              </details>
+            {% endif %}
           </div>
-          <strong class="publication-year-row__count">{{ year_count }}</strong>
-        </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endfor %}
+{% endcapture %}
+
+<div class="bibliography">
+  <section class="output-summary" aria-label="Publication overview">
+    <div class="output-counts">
+      <p><strong>{{ site.publications | size }}</strong> research outputs</p>
+      <dl>
+        <div><dt>Journal articles</dt><dd>{{ journals }}</dd></div>
+        <div><dt>Conference papers</dt><dd>{{ conferences }}</dd></div>
+        <div><dt>Data articles</dt><dd>{{ datasets }}</dd></div>
+        <div><dt>Theses</dt><dd>{{ theses }}</dd></div>
+      </dl>
+    </div>
+    <div class="year-chart" role="group" aria-label="Filter research outputs by year">
+      {% for year in years %}
+        {% assign count = year.items | size %}
+        {% assign height = count | times: 100 | divided_by: peak %}
+        <button class="year" type="button" data-year="{{ year.name }}" aria-pressed="false" aria-label="{{ year.name }}, {{ count }} research outputs" disabled>
+          <span class="bar" style="--bar-height: {{ height }}%"><strong>{{ count }}</strong></span>
+          <span class="year-label">{{ year.name }}</span>
+        </button>
       {% endfor %}
     </div>
+  </section>
+  <div class="paper-filters" hidden>
+    <div class="paper-controls">
+      <input type="search" aria-label="Search publications" placeholder="Search by title, author or venue">
+      <select aria-label="Publication type">
+        <option value="">All types</option>
+        <option value="journal">Journal articles</option>
+        <option value="conference">Conference papers</option>
+        <option value="dataset">Data articles</option>
+        <option value="thesis">Theses</option>
+      </select>
+      <label><input type="checkbox"> Selected work</label>
+    </div>
+    <div class="paper-status">
+      <span role="status"></span>
+      <button type="button" hidden>Clear filters</button>
+    </div>
   </div>
-</section>
-
----
-
-## Selected Publications
-
-{% for post in site.publications reversed %}
-{% if post.highlight == true %}
-{% include archive-single.html %}
-{% endif %}
-{% endfor %}
-
----
-
-## Theses
-
-{% for post in site.publications reversed %}
-{% if post.type == "thesis" %}
-{% include archive-single.html %}
-{% endif %}
-{% endfor %}
-
----
-
-## Journal Articles
-
-{% for post in site.publications reversed %}
-{% if post.type == "journal" or post.type == nil %}
-{% unless post.type == "thesis" or post.type == "conference" %}
-{% include archive-single.html %}
-{% endunless %}
-{% endif %}
-{% endfor %}
-
----
-
-## Conference Papers
-
-{% for post in site.publications reversed %}
-{% if post.type == "conference" %}
-{% include archive-single.html %}
-{% endif %}
-{% endfor %}
-
----
+  {{ bibliography }}
+</div>
+<script defer src="{{ '/assets/js/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

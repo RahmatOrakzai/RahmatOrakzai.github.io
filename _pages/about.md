@@ -133,4 +133,4 @@ redirect_from:
     </details>
   </section>
 </div>
-<script src="{{ '/assets/js/research-home.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/research-home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

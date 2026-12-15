@@ -48,6 +48,8 @@ Module leader and supervisor across software engineering, large-scale systems, a
 
 - Academic Editor (Associate Editor), [*Biomedical Informatics and Smart Healthcare*](https://www.icck.org/bish), ICCK
 - Academic Editor, [*PeerJ Computer Science*](https://peerj.com/search/?type=editor&journal=cs)
+- Guest Editor, MDPI *Algorithms* special issue, “[AI-Driven Algorithms for Intelligent Healthcare and Biomedical Data Analytics](https://www.mdpi.com/journal/algorithms/special_issues/T7Z0FK4J74)”
+- Guest Editor, MDPI *Big Data and Cognitive Computing* special issue, “[Artificial Intelligence and Human–Computer Interaction: Foundations, Innovations, and Applications](https://www.mdpi.com/journal/BDCC/special_issues/SSN28TH8AJ)”
 - Guest Editor, *Medinformatics* special issue, “Computational Intelligence and Digital Biomarkers for Early Detection of Cognitive Decline and Dementia”
 - Guest Editor, MDPI *Systems* special issue, “Decision Making in Software Project Management”
 - Track Chair, Computational Intelligence and AI Techniques, ICCTA 2026

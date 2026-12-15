@@ -39,6 +39,22 @@ I have joined *PeerJ Computer Science* as an Academic Editor.
 ## Guest Editorial Roles
 {: #guest-editorial-roles }
 
+### MDPI *Algorithms* — Special Issue Guest Editor
+
+[AI-Driven Algorithms for Intelligent Healthcare and Biomedical Data Analytics](https://www.mdpi.com/journal/algorithms/special_issues/T7Z0FK4J74)
+
+Dr Ikram Asghar and I co-edit this issue on the development and evaluation of AI methods for analysing medical images, physiological signals and clinical records.
+
+---
+
+### MDPI *Big Data and Cognitive Computing* — Special Issue Guest Editor
+
+[Artificial Intelligence and Human–Computer Interaction: Foundations, Innovations, and Applications](https://www.mdpi.com/journal/BDCC/special_issues/SSN28TH8AJ)
+
+In this issue, co-edited with Dr Ikram Asghar, we explore how people interact with AI and how designers can make these systems more accessible, understandable and trustworthy.
+
+---
+
 ### *Medinformatics* - Special Issue Guest Editor
 **Special Issue: "Computational Intelligence and Digital Biomarkers for Early Detection of Cognitive Decline and Dementia"**
 - Publisher: Bon View Publishing, *Medinformatics* (eISSN 3029-1321)

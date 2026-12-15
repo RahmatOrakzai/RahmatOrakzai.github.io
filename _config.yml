@@ -129,6 +129,20 @@ defaults:
       layout: single
       author_profile: true
 
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: single
+      author_profile: true
+
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: single
+      author_profile: true
+
 # Markdown
 markdown: kramdown
 highlighter: rouge

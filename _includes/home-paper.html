@@ -1,0 +1,5 @@
+<li>
+  {% assign link = paper.url | relative_url %}
+  <a href="{{ paper.paperurl | default: link | escape }}">{{ paper.title | escape_once }}</a>
+  {% if paper.venue and paper.venue != empty %}<span>{{ paper.venue | escape_once }} · {{ paper.date | date: '%Y' }}</span>{% endif %}
+</li>

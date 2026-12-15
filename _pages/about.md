@@ -10,115 +10,126 @@ redirect_from:
 ---
 
 <div class="research-home" id="research-home">
-  <header class="research-home__hero">
-    <div>
-      <p class="research-home__role">Dr Rahmat Ullah · Lecturer in Computer Science, University of Essex</p>
-      <h1>AI and sensing for healthcare</h1>
-      <p>I develop ways to measure changes in the brain and body, from microwave imaging for Alzheimer’s research to computer vision for physiotherapy and independent living.</p>
-      <div class="research-home__actions">
-        <a class="btn btn--primary" href="#featured-research">Explore research</a>
-        <a class="btn" href="{{ '/cv/' | relative_url }}">View CV</a>
-      </div>
+  <header class="profile">
+    <div class="profile-intro">
+      <h1>{{ site.author.name }}</h1>
+      <p class="appointment">Lecturer in Computer Science, <a href="{{ site.author.uri }}">University of Essex</a></p>
     </div>
-    <div class="research-home__portrait">
-      <img src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr Rahmat Ullah" width="800" height="839" fetchpriority="high">
+    <img class="portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="{{ site.author.name }}" width="800" height="839" fetchpriority="high">
+    <div class="profile-bio">
+      <p>I study how AI and biomedical sensing can help us monitor changes in the brain and body. My research spans microwave imaging for Alzheimer’s disease, movement analysis for rehabilitation, and technologies for independent living.</p>
+      <p>I earned my PhD in Engineering at the University of Edinburgh, where I worked with the Centre for Clinical Brain Sciences.</p>
+      <nav class="profile-links" aria-label="Contact and academic profiles">
+        <a class="email" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+        <a href="{{ site.author.googlescholar | escape }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+        <a href="{{ site.author.orcid }}"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a>
+        <a href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>View CV</a>
+      </nav>
     </div>
   </header>
 
-  <nav class="research-home__nav" aria-label="On this page">
-    <a href="#featured-research">Research</a>
-    <a href="#research-publications">Publications</a>
-    <a href="#work-with-me">Contact</a>
-  </nav>
-
   <section id="featured-research">
-    <h2>Featured research</h2>
-    <div class="research-home__projects">
-      <article class="research-home__project">
-        <img src="{{ '/images/DMAS%20vs%20DAS.jpg' | relative_url }}" alt="Experimental phantom and microwave images reconstructed using DAS and DMAS" loading="lazy" decoding="async">
-        <div>
-          <h3>Microwave imaging for Alzheimer’s research</h3>
-          <p>Can microwave signals help measure changes in brain structure? This project compares reconstruction methods using an experimental model.</p>
-          <a href="{{ '/projects/microwave-alzheimers-monitoring/' | relative_url }}">Explore the imaging research</a>
-        </div>
-      </article>
-      <article class="research-home__project">
-        <img src="{{ '/images/physio-pose.png' | relative_url }}" alt="Body landmarks tracked for physiotherapy movement scoring" loading="lazy" decoding="async">
-        <div>
-          <h3>Movement scoring for physiotherapy</h3>
-          <p>Can a camera provide feedback on rehabilitation exercises? This project uses pose estimation to compare movement with an exercise demonstration.</p>
-          <a href="{{ '/projects/action-scoring-physiotherapy/' | relative_url }}">Explore the movement scoring research</a>
-        </div>
-      </article>
+    <div class="section-heading">
+      <h2>Research areas</h2>
+      <a href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
     </div>
-    <p><a href="{{ '/projects/' | relative_url }}">All research projects</a></p>
+    <div class="research-areas">
+      <a class="area" href="{{ '/projects/microwave-alzheimers-monitoring/' | relative_url }}">
+        <span class="area-art imaging" aria-hidden="true"></span>
+        <h3>Microwave brain imaging</h3>
+        <p>Can radar signals reveal changes in brain structure associated with Alzheimer’s disease?</p>
+      </a>
+      <a class="area" href="{{ '/projects/action-scoring-physiotherapy/' | relative_url }}">
+        <span class="area-art motion" aria-hidden="true"></span>
+        <h3>Digital rehabilitation</h3>
+        <p>How can computer vision give people feedback on their movements during physiotherapy?</p>
+      </a>
+      <a class="area" href="{{ '/projects/elderly-monitoring-ai/' | relative_url }}">
+        <span class="area-art living" aria-hidden="true"></span>
+        <h3>Independent living</h3>
+        <p>Can changes in everyday activity help identify when an older adult may need support?</p>
+      </a>
+    </div>
   </section>
 
   <section id="research-publications">
-    <h2>Publications</h2>
-    {% assign yearly_publications = site.publications | group_by_exp: "publication", "publication.date | date: '%Y'" | sort: "name" | reverse %}
-    {% assign latest_years = yearly_publications | reverse %}
+    <div class="section-heading">
+      <h2>Publications</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign years = site.publications | group_by_exp: "paper", "paper.date | date: '%Y'" | sort: "name" %}
+    {% assign selected = site.publications | where: "highlight", true | sort: "date" | reverse %}
     {% assign peak = 1 %}
-    {% for year in latest_years %}
+    {% for year in years %}
       {% assign count = year.items | size %}
       {% if count > peak %}{% assign peak = count %}{% endif %}
     {% endfor %}
-    {% if latest_years.size > 0 %}
-      <div class="research-home__publication-grid">
+    {% if years.size > 0 %}
+      <div class="publication-browser">
         <div>
           <h3>Research outputs by year</h3>
-          <div class="research-home__chart" aria-label="Publications by year">
-            {% for year in latest_years %}
+          <div class="year-chart" role="group" aria-label="Choose a publication year">
+            {% for year in years %}
               {% assign count = year.items | size %}
               {% assign height = count | times: 100 | divided_by: peak %}
-              <div class="research-home__column">
-                <span class="research-home__bar-track" aria-hidden="true">
-                  <span class="research-home__bar" style="--bar-height: {{ height }}%"></span>
-                </span>
-                <span class="research-home__year-label">
-                  <span>{{ year.name }}</span>
-                  <strong>{{ count }}</strong>
-                </span>
-                <button type="button" class="research-home__year-button" aria-label="{{ year.name }}, {{ count }} publications" aria-controls="research-year-{{ year.name }}" aria-pressed="{{ forloop.last }}" hidden></button>
-              </div>
+              <button type="button" class="year" aria-label="{{ year.name }}, {{ count }} research outputs" aria-controls="research-year-{{ year.name }}" aria-pressed="{% if selected.size == 0 and forloop.last %}true{% else %}false{% endif %}" disabled>
+                <span class="bar" style="--bar-height: {{ height }}%"><strong>{{ count }}</strong></span>
+                <span class="year-label">{{ year.name }}</span>
+              </button>
             {% endfor %}
           </div>
+          {% if selected.size > 0 %}
+            <button type="button" class="show-selected" aria-controls="selected-papers" hidden>Show selected publications</button>
+          {% endif %}
         </div>
-        <div class="research-home__papers" aria-live="polite">
-          {% for year in latest_years %}
-            {% assign recent_papers = year.items | sort: "date" | reverse %}
-            <div id="research-year-{{ year.name }}" data-publication-year{% unless forloop.last %} hidden{% endunless %}>
-              <h3>Selected from {{ year.name }}</h3>
+        <div class="papers" aria-live="polite">
+          {% if selected.size > 0 %}
+            <div id="selected-papers" data-publication-year>
+              <h3>Selected publications</h3>
               <ul>
-                {% for paper in recent_papers limit: 3 %}
-                  <li>
-                    <a href="{{ paper.url | relative_url }}">{{ paper.title | escape_once }}</a>
-                    {% if paper.venue and paper.venue != empty %}<span>{{ paper.venue | escape_once }}</span>{% endif %}
-                  </li>
+                {% for paper in selected %}
+                  {% include home-paper.html %}
                 {% endfor %}
               </ul>
             </div>
+          {% endif %}
+          {% for year in years %}
+            {% assign papers = year.items | sort: "date" | reverse %}
+            <div id="research-year-{{ year.name }}" data-publication-year{% if selected.size > 0 or forloop.last == false %} hidden{% endif %}>
+              <h3>Publications in {{ year.name }}</h3>
+              <ul>
+                {% for paper in papers limit: 3 %}
+                  {% include home-paper.html %}
+                {% endfor %}
+              </ul>
+              {% if papers.size > 3 %}
+                <details>
+                  <summary>More from {{ year.name }} ({{ papers.size | minus: 3 }})</summary>
+                  <ul>
+                    {% for paper in papers offset: 3 %}
+                      {% include home-paper.html %}
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% endif %}
+            </div>
           {% endfor %}
-          <a href="{{ '/publications/' | relative_url }}">Browse all publications</a>
         </div>
       </div>
-    {% else %}
-      <p><a href="{{ '/publications/' | relative_url }}">Browse all publications</a></p>
     {% endif %}
   </section>
 
-  <section id="work-with-me">
-    <h2>Work with me</h2>
-    <p>I welcome enquiries from prospective students and collaborators in biomedical signal processing, microwave imaging, digital health, and machine learning.</p>
-    <div class="research-home__actions">
-      <a class="btn btn--primary" href="mailto:rahmat.ullah@essex.ac.uk">Email me</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=r3q7Re0AAAAJ&amp;hl=en">Google Scholar</a>
-      <a class="btn" href="https://www.essex.ac.uk/people/ULLAH03304/Rahmat-Ullah">Essex profile</a>
+  <section id="work-with-me" class="contact">
+    <div>
+      <h2>Collaboration &amp; supervision</h2>
+      <p>I welcome enquiries from prospective students and collaborators working on biomedical signal processing, microwave imaging, machine learning, and digital health.</p>
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }} <span aria-hidden="true">↗</span></a>
     </div>
     <details>
       <summary>Academic background</summary>
-      <p>I am a Fellow of the Higher Education Academy. I completed my PhD in Engineering at the University of Edinburgh, where I developed microwave imaging and signal-processing methods in collaboration with the Centre for Clinical Brain Sciences.</p>
-      <p>Before joining Essex, I was a Research and Development Associate at the University of South Wales and a Teaching Assistant at the University of Edinburgh. I hold an MSc in Software Engineering from COMSATS University Islamabad and a BS in Information Technology from the University of Malakand.</p>
+      <p>I am a Fellow of the Higher Education Academy. Before joining Essex, I was a Research and Development Associate at the University of South Wales and a Teaching Assistant at the University of Edinburgh.</p>
+      <p>I hold a PhD in Engineering from the University of Edinburgh, an MSc in Software Engineering from COMSATS University Islamabad, and a BS in Information Technology from the University of Malakand.</p>
+      <a href="{{ '/cv/' | relative_url }}">Full CV <span aria-hidden="true">→</span></a>
     </details>
   </section>
 </div>

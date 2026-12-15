@@ -1,13 +1,15 @@
 (() => {
   const home = document.getElementById('research-home');
-  const yearButtons = home.querySelectorAll('.research-home__year-button');
+  const yearButtons = home.querySelectorAll('.year');
   const yearPanels = home.querySelectorAll('[data-publication-year]');
 
-  yearButtons.forEach((button) => {
-    button.hidden = false;
+  const showSelected = home.querySelector('.show-selected');
+  home.querySelectorAll('.year, .show-selected').forEach((button) => {
+    button.disabled = false;
     button.addEventListener('click', () => {
       const selectedPanel = button.getAttribute('aria-controls');
 
+      if (showSelected) showSelected.hidden = button === showSelected;
       yearButtons.forEach((yearButton) => {
         yearButton.setAttribute('aria-pressed', String(yearButton === button));
       });
